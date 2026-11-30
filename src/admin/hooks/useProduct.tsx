@@ -1,5 +1,6 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { getProductByIdAction } from "../actions/get-product-by-id.action";
+import { createUpdateProductAction } from "../actions/create-update-product.action";
 
 export const useProduct = (id: string) => {
   const query = useQuery({
@@ -10,7 +11,17 @@ export const useProduct = (id: string) => {
     // enabled: !!id,
   });
 
+  const mutation = useMutation({
+    mutationFn: createUpdateProductAction,
+    onSuccess: (product) => {
+      console.log("Todo salió bien");
+    },
+  });
+
+  // const handleSubmit = async (productLike: Partial<Product>) => {};
+
   return {
     ...query,
+    mutation,
   };
 };
